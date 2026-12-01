@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1556a8">
+<title>Бравл Старс Чемпионшип Телеграм — турнир, команды и рейтинг</title>
+<meta name="description" content="Brawl Stars Championship Telegram — сообщество турниров Brawl Stars: сетка матчей, команды, игроки, рейтинг и награды.">
+<meta name="keywords" content="Бравл Старс Чемпионшип Телеграм, Brawl Stars Championship Telegram, турниры Brawl Stars, Бравл Старс турнир, команды Brawl Stars">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Бравл Старс Чемпионшип Телеграм">
+<meta property="og:description" content="Турнирная сетка, матчи, команды, игроки, рейтинг и награды Brawl Stars.">
+<meta property="og:type" content="website">
+<style>
+:root{--blue:#1256a6;--blue2:#0b3471;--lime:#d8ff00;--paper:#f0eee9;--ink:#101010;--red:#ef3652;--line:#151515}
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-weight:800}
+button,input,select{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(120deg,#0b3471,#1769c5);color:#fff;padding:14px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;border-bottom:4px solid #050505}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brandmark{width:48px;height:48px;border:3px solid #111;border-radius:12px;background:#f9c52a;color:#111;display:grid;place-items:center;font-size:22px;box-shadow:3px 3px #050505}.brand h1{font-size:clamp(15px,3vw,23px);margin:0;line-height:1.05}.brand small{display:block;color:#d9ecff;font-size:10px;letter-spacing:2px;margin-top:4px}
+.nav{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}.nav button,.btn{border:3px solid #080808;background:#252525;color:white;padding:10px 13px;box-shadow:3px 3px #050505;font-weight:900}.nav button.active,.btn.primary{background:var(--lime);color:#080808}.nav button:hover,.btn:hover{filter:brightness(1.12)}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 60px}.hero{background:linear-gradient(135deg,#0d3d83,#1674d2);color:#fff;border:4px solid #090909;box-shadow:5px 5px #000;padding:26px 20px;margin:4px 0 22px;position:relative;overflow:hidden}.hero:after{content:"★";position:absolute;font-size:170px;right:10px;top:-40px;color:#ffffff12}.hero h2{font-size:clamp(25px,5vw,44px);margin:0 0 8px;text-transform:uppercase;text-shadow:3px 3px #000}.hero p{margin:0;color:#d8eaff;max-width:650px;line-height:1.5}
+.section-title{background:#292929;color:#fff;border:3px solid #080808;padding:12px 15px;margin:22px 0 14px;text-transform:uppercase;letter-spacing:1px;box-shadow:3px 3px #050505}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.panel,.team-card,.player-card,.match{background:var(--paper);border:3px solid #111;box-shadow:4px 4px #050505;padding:14px}.team-card{display:flex;align-items:center;gap:12px;min-height:86px}.logo{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border:2px solid #111;background:#fff;border-radius:8px;font-size:24px;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain}.team-card h3{font-size:16px;margin:0 0 5px}.muted{color:#555;font-size:12px;font-weight:700}.points{margin-left:auto;font-size:20px;white-space:nowrap}.rank{background:#19a6df;color:#000;padding:4px 8px;border:2px solid #111}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.toolbar input,.toolbar select,.field input,.field select{padding:11px;border:2px solid #111;background:#fff;min-width:0;width:100%}.toolbar input{max-width:320px}.toolbar select{width:auto}
+.table-list{display:grid;gap:9px}.leader-row{display:flex;align-items:center;gap:12px;padding:12px;background:#f1f0eb;border:3px solid #111;box-shadow:3px 3px #050505}.leader-row .ranknum{font-size:20px;width:30px}.leader-row .teamname{flex:1}.leader-row .score{font-size:19px}.leader-row .logo{width:38px;height:38px;flex-basis:38px}
+.bracket-wrap{overflow-x:auto;padding:5px 5px 14px}.bracket{display:grid;grid-template-columns:repeat(5,minmax(175px,1fr));gap:18px;min-width:960px;align-items:start}.round h3{text-align:center;background:#292929;color:white;padding:10px;border:2px solid #000;font-size:14px}.match{margin:12px 0;padding:9px}.match .roundlabel{font-size:10px;color:#555;margin-bottom:7px}.slot{display:flex;align-items:center;gap:6px;padding:7px 4px;border-bottom:1px solid #aaa;font-size:12px}.slot:last-child{border:0}.slot img{width:22px;height:22px;object-fit:contain}.slot .scoreinput{margin-left:auto;width:38px;padding:4px;border:1px solid #111;text-align:center}.winner{background:#e5ff69}.empty{color:#888}
+.profile-head{display:flex;align-items:center;gap:15px}.profile-head .logo{width:68px;height:68px;flex-basis:68px;font-size:32px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px}.stat{background:#fff;border:2px solid #111;padding:12px}.stat b{display:block;font-size:24px;margin-top:5px}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.player-card h4{margin:5px 0}.player-card .stats{grid-template-columns:1fr 1fr}.player-card .stat{padding:8px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.field label{display:block;font-size:12px;margin-bottom:5px}.field{min-width:0}.admin-note{background:#fff4c4;border:2px solid #9a7100;padding:12px;font-size:13px;line-height:1.45;margin:12px 0}
+.hidden{display:none!important}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#ddd;color:#111;border:2px solid #111;padding:8px 12px}.tabs button.active{background:var(--lime)}
+footer{color:#c7d4e4;text-align:center;font-size:12px;padding:25px 10px}
+.modal{position:fixed;inset:0;background:#000b;z-index:20;display:grid;place-items:center;padding:15px}.modalbox{background:var(--paper);border:4px solid #111;box-shadow:6px 6px #000;padding:20px;width:min(480px,100%)}.modalbox h2{margin-top:0}.modalbox .field{margin:12px 0}
+
+.progress-panel{background:#0753ae;border:4px solid #111;border-radius:14px;padding:16px;color:#fff;box-shadow:5px 5px #111;margin:14px 0 25px}
+.progress-head{display:flex;justify-content:space-between;gap:10px;font-weight:1000;flex-wrap:wrap}
+.progress-track{height:20px;background:#252a32;border:3px solid #111;border-radius:20px;overflow:hidden;margin:13px 0 17px}
+.progress-track i{display:block;height:100%;width:0;background:var(--lime);transition:width .2s}
+.rewards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.reward-card{background:#fafaf7;color:#111;border:3px solid #111;border-radius:10px;padding:13px;text-align:center;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.reward-card .emblem{font-size:34px}.reward-card b{font-size:13px;text-transform:uppercase}.reward-card small{color:#555;margin-top:5px}
+.reward-card.reached{background:#e8ff91}
+.match-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.match-group{background:var(--paper);border:3px solid #111;box-shadow:4px 4px #050505;padding:14px}.match-result{background:#fff;border:2px solid #bbb;padding:10px;margin:10px 0}.match-result .teamsline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.match-result .side{display:flex;align-items:center;gap:7px;min-width:0}.match-result .side:last-child{justify-content:flex-end;text-align:right}.match-result .side .logo{width:34px;height:34px;flex-basis:34px}.match-result .scoreline{font-size:20px;white-space:nowrap}.match-result small{display:block;color:#666;margin-top:7px}
+@media(max-width:600px){.top{align-items:flex-start;flex-wrap:wrap}.nav{width:100%;margin:0}.nav button{flex:1;padding:8px 5px;font-size:12px}.hero{padding:20px 15px}.leader-row{gap:8px}.leader-row .score{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="brandmark">🏆</div><div><h1>BRAWL STARS<br>CHAMPIONSHIP TELEGRAM</h1><small>COMMUNITY TOURNAMENT</small></div></div>
+ <nav class="nav">
+  <button class="active" data-page="home">Главная</button><button data-page="bracket">Сетка</button><button data-page="matches">Матчи</button><button data-page="teams">Команды</button><button data-page="players">Игроки</button><button data-page="leaders">Рейтинг</button><button data-page="prizes">Награды</button><button data-page="admin">Админ</button>
+ </nav>
+</header>
+<main>
+<section id="page-home">
+ <div class="hero"><h2>Brawl Stars Championship Telegram</h2><p>Турнирная площадка сообщества. Следи за сеткой, командами, игроками и результатами. Без стримов и видеотрансляций.</p></div>
+ <div class="section-title">Турнирная сетка</div>
+ <div class="panel"><p>16 команд · 8 матчей первого раунда · четвертьфиналы · полуфиналы · финал</p><button class="btn primary" onclick="showPage('bracket')">Открыть сетку</button></div>
+ <div class="section-title">Топ команд по очкам</div><div id="homeLeaders" class="table-list"></div>
+ <div class="toolbar"><button class="btn" onclick="showPage('matches')">Посмотреть турнирные матчи</button><button class="btn" onclick="showPage('teams')">Посмотреть команды</button><button class="btn" onclick="showPage('players')">Посмотреть игроков</button></div>
+</section>
+<section id="page-bracket" class="hidden">
+ <div class="hero"><h2>Турнирная сетка</h2><p>Победитель матча проходит в следующий раунд. Результаты и пары настраиваются администратором.</p></div>
+ <div id="bracketArea" class="bracket-wrap"></div>
+</section>
+<section id="page-matches" class="hidden">
+ <div class="hero"><h2>Турнирные матчи</h2><p>Результаты матчей верхней и нижней сетки. Иконки команд, счёт и раунды обновляются после внесения результатов организатором.</p></div>
+ <div class="panel" style="margin:14px 0">
+  <h3>Твои прогнозы</h3>
+  <div class="toolbar"><input id="predictorName" placeholder="Введи свой никнейм" style="max-width:260px" onchange="savePredictorName()"><b id="predictorScore">0 / 500 очков</b></div>
+  <p class="muted">Прогнозы бесплатные — только игровые очки, без денег.</p>
+  <p class="muted">Точный счёт: +50 · выбрал проигравшую команду: +15 · не сделал прогноз: 0 · выбрал победителя, но ошибся в счёте: 0.</p>
+ </div>
+ <div id="matchesPublicArea" class="match-groups"></div>
+ <div class="toolbar"><button class="btn" onclick="showPage('bracket')">Открыть турнирную сетку</button></div>
+</section>
+<section id="page-teams" class="hidden">
+ <div class="hero"><h2>Команды</h2><p>Список участников турнира и их статистика.</p></div>
+ <div class="toolbar"><input id="teamSearch" placeholder="Найти команду..." oninput="renderTeams()"><select id="teamSort" onchange="renderTeams()"><option value="points">Сначала больше очков</option><option value="name">По названию</option><option value="wins">По победам</option></select></div>
+ <div id="teamsArea" class="grid"></div>
+</section>
+<section id="page-players" class="hidden">
+ <div class="hero"><h2>Игроки</h2><p>Найди игрока, посмотри его команду, победы, очки и место в рейтинге.</p></div>
+ <div class="toolbar"><input id="playerSearch" placeholder="Никнейм или команда..." oninput="renderPlayers()"></div>
+ <div id="playersArea" class="players"></div>
+</section>
+<section id="page-leaders" class="hidden">
+ <div class="hero"><h2>Рейтинг команд</h2><p>Команды отсортированы по количеству очков.</p></div>
+ <div id="leadersArea" class="table-list"></div>
+ <div class="section-title">Рейтинг игроков</div><div id="playerLeaders" class="table-list"></div>
+</section>
+<section id="page-prizes" class="hidden">
+ <div class="hero"><h2>Награды сезона</h2><p>Смотри прогресс и награды, которые организатор добавил для турнира.</p></div>
+ <section class="progress-panel">
+  <div class="progress-head"><b>ПУТЬ НАГРАД</b><strong id="progressLabel">0 / 500</strong></div>
+  <div class="progress-track"><i id="progressBar"></i></div>
+  <div id="rewardsArea" class="rewards-grid"></div>
+ </section>
+</section>
+<section id="page-admin" class="hidden">
+ <div class="hero"><h2>Админ-панель</h2><p>Управление командами, игроками, очками и результатами турнира.</p></div>
+ <div class="admin-note"><b>Важно:</b> это демонстрационный прототип. Данные сохраняются в этом браузере на этом устройстве. Админ-раздел пока не защищён серверным входом, поэтому не размещай здесь реальные личные данные и не считай PIN защитой от посторонних. Для настоящего общего сайта потребуется сервер и безопасная авторизация.</div>
+ <div id="adminLock" class="panel"><h3>Вход в админ-раздел</h3><p class="muted">Демо-PIN по умолчанию: 28 07 (можно изменить после входа в настройках).</p><div class="toolbar"><input id="adminPin" type="password" placeholder="Введите PIN" style="max-width:220px"><button class="btn primary" onclick="unlockAdmin()">Войти</button></div><div id="pinError" class="muted"></div></div>
+ <div id="adminPanel" class="hidden">
+  <div class="tabs"><button class="active" data-tab="teamsAdmin">Команды (16)</button><button data-tab="playersAdmin">Игроки</button><button data-tab="resultsAdmin">Результаты</button><button data-tab="rewardsAdmin">Награды</button><button data-tab="settingsAdmin">Настройки</button></div>
+  <div id="teamsAdmin" class="adminTab panel">
+   <h3>Добавить / изменить команду</h3><div class="formgrid">
+    <div class="field"><label>Название команды</label><input id="aTeamName" placeholder="Например, FUT Esports"></div>
+    <div class="field"><label>Иконка (эмодзи или URL картинки)</label><input id="aTeamLogo" placeholder="🏆 или https://..."></div>
+    <div class="field"><label>Очки</label><input id="aTeamPoints" type="number" min="0" value="0"></div>
+    <div class="field"><label>Победы</label><input id="aTeamWins" type="number" min="0" value="0"></div>
+   </div><div class="toolbar"><button class="btn primary" onclick="saveTeam()">Сохранить команду</button><button class="btn" onclick="clearTeamForm()">Очистить</button></div>
+   <p class="muted">Можно добавить до 16 команд. Нажми «Изменить» у команды, чтобы обновить её данные.</p><div id="adminTeamsList" class="table-list"></div>
+  </div>
+  <div id="playersAdmin" class="adminTab panel hidden">
+   <h3>Добавить игрока</h3><div class="formgrid">
+    <div class="field"><label>Никнейм игрока</label><input id="aPlayerName" placeholder="Игровой ник"></div>
+    <div class="field"><label>Команда</label><select id="aPlayerTeam"></select></div>
+    <div class="field"><label>Победы</label><input id="aPlayerWins" type="number" min="0" value="0"></div>
+    <div class="field"><label>Очки</label><input id="aPlayerPoints" type="number" min="0" value="0"></div>
+   </div><div class="toolbar"><button class="btn primary" onclick="savePlayer()">Добавить игрока</button></div><div id="adminPlayersList" class="table-list"></div>
+  </div>
+  <div id="resultsAdmin" class="adminTab panel hidden">
+   <h3>Результаты матчей</h3><p class="muted">Выбери две команды и введи счёт. Победитель автоматически попадёт в следующий раунд сетки.</p>
+   <div class="formgrid"><div class="field"><label>Раунд</label><select id="matchRound" onchange="updateMatchChoices()"><option value="0">1/8 финала</option><option value="1">1/4 финала</option><option value="2">Полуфинал</option><option value="3">Финал</option></select></div><div class="field"><label>Номер матча</label><select id="matchIndex" onchange="updateMatchChoices()"></select></div><div class="field"><label>Команда 1</label><select id="matchTeam1"></select></div><div class="field"><label>Счёт 1</label><input id="matchScore1" type="number" min="0" value="0"></div><div class="field"><label>Команда 2</label><select id="matchTeam2"></select></div><div class="field"><label>Счёт 2</label><input id="matchScore2" type="number" min="0" value="0"></div></div>
+   <div class="toolbar"><button class="btn primary" onclick="saveMatch()">Сохранить результат</button><button class="btn" onclick="resetBracket()">Сбросить сетку</button></div><div id="adminMatches" class="table-list"></div>
+   <hr><h3>Добавить матч нижней сетки</h3><p class="muted">Эти результаты отдельно отображаются на странице «Матчи» и не меняют продвижение команд в основной сетке.</p>
+   <div class="formgrid"><div class="field"><label>Раунд / этап</label><input id="lowerRoundName" placeholder="Например, Round 2"></div><div class="field"><label>Команда 1</label><select id="lowerTeam1"></select></div><div class="field"><label>Счёт 1</label><input id="lowerScore1" type="number" min="0" value="0"></div><div class="field"><label>Команда 2</label><select id="lowerTeam2"></select></div><div class="field"><label>Счёт 2</label><input id="lowerScore2" type="number" min="0" value="0"></div></div>
+   <div class="toolbar"><button class="btn primary" onclick="saveLowerMatch()">Добавить матч нижней сетки</button></div><div id="adminLowerMatches" class="table-list"></div>
+   <hr><h3>Тестовые матчи для прогнозов</h3>
+   <p class="muted">Создаст случайные пары из добавленных команд в верхней и нижней сетке. После прогнозов можно случайно определить результаты и проверить начисление очков.</p>
+   <div class="toolbar"><button class="btn primary" onclick="generateDemoMatches()">Сгенерировать тестовые матчи</button><button class="btn" onclick="resolveDemoMatches()">Случайно определить результаты</button><button class="btn" onclick="clearDemoMatches()">Удалить тестовые матчи</button></div>
+   <div id="adminDemoMatches" class="table-list"></div>
+  </div>
+  <div id="rewardsAdmin" class="adminTab panel hidden">
+   <h3>Управление наградами</h3>
+   <div class="formgrid">
+    <div class="field"><label>Название награды</label><input id="rewardName" placeholder="Например, Приз Старр"></div>
+    <div class="field"><label>Очки для награды</label><input id="rewardLevel" type="number" min="0" value="1700"></div>
+    <div class="field"><label>Значок (эмодзи)</label><input id="rewardIcon" maxlength="5" value="⭐"></div>
+    <div class="field"><label>Ссылка на награду</label><input id="rewardUrl" type="url" placeholder="https://..."></div>
+    <div class="field"><label>Максимум очков для шкалы</label><input id="rewardMax" type="number" min="1" value="500"></div>
+    <div class="field"><label>Текущий прогресс</label><input id="rewardProgress" type="number" min="0" value="0"></div>
+   </div>
+   <p class="muted">Максимум сезона фиксирован: 500 очков.</p><div class="toolbar"><button class="btn primary" onclick="addReward()">Добавить награду</button><button class="btn" onclick="saveRewardProgress()">Сохранить прогресс</button></div>
+   <div id="adminRewardsList" class="table-list"></div>
+  </div>
+  <div id="settingsAdmin" class="adminTab panel hidden">
+   <h3>Настройки админки</h3><div class="formgrid"><div class="field"><label>Новый демо-PIN</label><input id="newPin" type="password" placeholder="Новый PIN"></div></div><div class="toolbar"><button class="btn primary" onclick="changePin()">Изменить PIN</button><button class="btn" onclick="exportData()">Экспорт данных (JSON)</button><label class="btn" for="importFile">Импорт данных</label><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"><button class="btn" onclick="resetAll()">Сбросить всё</button></div>
+  </div>
+ </div>
+</section>
+<section id="page-teamdetail" class="hidden"><div id="teamDetailArea"></div><button class="btn" onclick="showPage('teams')">← Назад к командам</button></section>
+</main>
+<footer>Brawl Stars Championship Telegram · Неофициальный фанатский проект сообщества</footer>
+<script>
+const STORE='bstc_demo_v1';
+const seed=()=>({pin:'28 07',teams:[],players:[],matches:[],lowerMatches:[],demoMatches:[],predictions:[],predictorName:'',predictorPoints:0,rewards:[{name:'Приз Старр',level:100,icon:'🟢'},{name:'Приз Старр',level:250,icon:'🟢'},{name:'Приз Старр',level:400,icon:'⭐'}],progress:0,max:500});
+let db=load(),editingTeam=null,adminUnlocked=false;
+if(!Array.isArray(db.lowerMatches))db.lowerMatches=[];if(!Array.isArray(db.demoMatches))db.demoMatches=[];if(!Array.isArray(db.predictions))db.predictions=[];if(typeof db.predictorName!=='string')db.predictorName='';if(typeof db.predictorPoints!=='number')db.predictorPoints=0;if(!Array.isArray(db.rewards))db.rewards=[{name:'Приз Старр',level:100,icon:'🟢'},{name:'Приз Старр',level:250,icon:'🟢'},{name:'Приз Старр',level:400,icon:'⭐'}];if(typeof db.progress!=='number')db.progress=0;db.max=500;db.progress=Math.min(500,Math.max(0,db.progress));db.predictorPoints=Math.min(500,Math.max(0,db.predictorPoints));
+function load(){try{return JSON.parse(localStorage.getItem(STORE))||seed()}catch(e){return seed()}}
+function persist(){localStorage.setItem(STORE,JSON.stringify(db));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeLink(value){try{const u=new URL(String(value||'').trim());return (u.protocol==='https:'||u.protocol==='http:')?u.href:''}catch(e){return ''}}
+function rewardLinksForPoints(points){return (db.rewards||[]).filter(r=>(+points||0)>= (+r.level||0) && safeLink(r.url)).map(r=>`<a class="btn" style="display:inline-block;margin:5px 5px 0 0" href="${esc(safeLink(r.url))}" target="_blank" rel="noopener noreferrer">Забрать: ${esc(r.name)}</a>`).join('')}
+function logoHTML(v){v=v||'🏆';if(/^https?:\/\//i.test(v))return `<img src="${esc(v)}" alt="">`;return esc(v)}
+function teamBy(id){return db.teams.find(t=>t.id===id)}
+function sortedTeams(){return [...db.teams].sort((a,b)=>(b.points||0)-(a.points||0)||a.name.localeCompare(b.name))}
+function sortedPlayers(){return [...db.players].sort((a,b)=>(b.points||0)-(a.points||0)||(b.wins||0)-(a.wins||0))}
+function showPage(p){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));renderAll();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.adminTab').forEach(x=>x.classList.add('hidden'));document.getElementById(b.dataset.tab).classList.remove('hidden')});
+function teamCard(t){let rank=sortedTeams().findIndex(x=>x.id===t.id)+1;return `<article class="team-card"><div class="logo">${logoHTML(t.logo)}</div><div style="min-width:0"><h3>${esc(t.name)}</h3><div class="muted">#${rank} · ${t.wins||0} побед · ${db.players.filter(p=>p.teamId===t.id).length} игроков</div><button class="btn" style="padding:6px 9px;margin-top:7px" onclick="openTeam('${t.id}')">Посмотреть команду</button></div><div class="points">${t.points||0}<div class="muted">очков</div></div></article>`}
+function leaderRows(){return sortedTeams().map((t,i)=>`<div class="leader-row"><b class="ranknum">#${i+1}</b><div class="logo">${logoHTML(t.logo)}</div><div class="teamname">${esc(t.name)}<div class="muted">${t.wins||0} побед</div></div><div class="score">${t.points||0} очк.</div></div>`).join('')||'<div class="panel">Пока нет команд. Администратор добавит их в админ-панели.</div>'}
+function renderTeams(){let q=(document.getElementById('teamSearch')?.value||'').toLowerCase(),sort=document.getElementById('teamSort')?.value||'points';let a=db.teams.filter(t=>t.name.toLowerCase().includes(q));if(sort==='name')a.sort((x,y)=>x.name.localeCompare(y.name));else if(sort==='wins')a.sort((x,y)=>(y.wins||0)-(x.wins||0));else a.sort((x,y)=>(y.points||0)-(x.points||0));document.getElementById('teamsArea').innerHTML=a.map(teamCard).join('')||'<div class="panel">Команды пока не добавлены.</div>'}
+function renderPlayers(){let q=(document.getElementById('playerSearch')?.value||'').toLowerCase();let arr=sortedPlayers().filter(p=>p.name.toLowerCase().includes(q)||(teamBy(p.teamId)?.name||'').toLowerCase().includes(q));document.getElementById('playersArea').innerHTML=arr.map(p=>{let rank=sortedPlayers().findIndex(x=>x.id===p.id)+1,t=teamBy(p.teamId);return `<article class="player-card"><div class="muted">Место в рейтинге: #${rank}</div><h4>${esc(p.name)}</h4><div class="muted">Команда: ${t?esc(t.name):'Не назначена'}</div><div class="stats"><div class="stat">Победы<b>${p.wins||0}</b></div><div class="stat">Очки<b>${p.points||0}</b></div></div>${rewardLinksForPoints(p.points)}</article>`}).join('')||'<div class="panel">Игроки пока не добавлены.</div>'}
+function renderLeaders(){document.getElementById('leadersArea').innerHTML=leaderRows();document.getElementById('playerLeaders').innerHTML=sortedPlayers().map((p,i)=>`<div class="leader-row"><b class="ranknum">#${i+1}</b><div class="teamname">${esc(p.name)}<div class="muted">${esc(teamBy(p.teamId)?.name||'Без команды')} · ${p.wins||0} побед</div></div><div class="score">${p.points||0} очк.</div></div>`).join('')||'<div class="panel">Игроков пока нет.</div>'}
+function expectedPair(round,index){
+ if(round===0)return [db.teams[index*2]||null,db.teams[index*2+1]||null];
+ let prev=db.matches.filter(m=>m.round===round-1).sort((a,b)=>a.index-b.index);
+ return [prev[index*2]?.winner?teamBy(prev[index*2].winner):null,prev[index*2+1]?.winner?teamBy(prev[index*2+1].winner):null];
+}
+function renderBracket(){let rounds=[{name:'1/8 финала',count:8},{name:'1/4 финала',count:4},{name:'Полуфинал',count:2},{name:'Финал',count:1},{name:'Чемпион',count:1}];let out='<div class="bracket">';rounds.forEach((r,ri)=>{out+=`<div class="round"><h3>${r.name}</h3>`;for(let i=0;i<r.count;i++){if(ri===4){let champ=db.matches.find(m=>m.round===3&&m.winner);let t=champ?teamBy(champ.winner):null;out+=`<div class="match">${t?`<div class="slot winner"><span class="logo">${logoHTML(t.logo)}</span>${esc(t.name)} 🏆</div>`:'<div class="empty">Победитель турнира</div>'}</div>`;continue}
+let m=db.matches.find(x=>x.round===ri&&x.index===i),pair=expectedPair(ri,i),t1=m?teamBy(m.t1):pair[0],t2=m?teamBy(m.t2):pair[1];out+=`<div class="match"><div class="roundlabel">МАТЧ ${i+1}</div><div class="slot ${m&&m.winner===m.t1?'winner':''}">${t1?`<span>${logoHTML(t1.logo)}</span>${esc(t1.name)}`:'<span class="empty">Ожидает команду</span>'}<b style="margin-left:auto">${m?m.s1:'—'}</b></div><div class="slot ${m&&m.winner===m.t2?'winner':''}">${t2?`<span>${logoHTML(t2.logo)}</span>${esc(t2.name)}`:'<span class="empty">Ожидает команду</span>'}<b style="margin-left:auto">${m?m.s2:'—'}</b></div></div>`}out+='</div>'});out+='</div>';document.getElementById('bracketArea').innerHTML=out}
+function matchResultCard(m,roundLabel){let a=teamBy(m.t1),b=teamBy(m.t2);return `<article class="match-result"><div class="teamsline"><div class="side">${a?`<span class="logo">${logoHTML(a.logo)}</span>`:''}<b>${esc(a?.name||'Команда')}</b></div><b class="scoreline">${m.s1}:${m.s2}</b><div class="side"> <b>${esc(b?.name||'Команда')}</b>${b?`<span class="logo">${logoHTML(b.logo)}</span>`:''}</div></div><small>${esc(roundLabel||m.roundName||'Матч')} · Победитель: ${esc(teamBy(m.winner)?.name||'не определён')}</small></article>`}
+function renderPublicMatches(){let upper=[...db.matches].sort((a,b)=>a.round-b.round||a.index-b.index),lower=[...(db.lowerMatches||[])],du=(db.demoMatches||[]).filter(m=>m.bracket==='upper'),dl=(db.demoMatches||[]).filter(m=>m.bracket==='lower');let uh=upper.map(m=>matchResultCard(m,['1/8 финала','1/4 финала','Полуфинал','Финал'][m.round]||'Верхняя сетка')).join(''),lh=lower.map(m=>matchResultCard(m,m.roundName||'Нижняя сетка')).join(''),dUh=du.map(renderDemoMatch).join(''),dLh=dl.map(renderDemoMatch).join('');document.getElementById('matchesPublicArea').innerHTML=`<section class="match-group"><div class="section-title">Нижняя сетка</div>${dLh}${lh||(!dLh?'<p class="muted">Матчи нижней сетки пока не добавлены.</p>':'')}</section><section class="match-group"><div class="section-title">Верхняя сетка</div>${dUh}${uh||(!dUh?'<p class="muted">Матчи верхней сетки пока не добавлены.</p>':'')}</section>`;let n=document.getElementById('predictorName');if(n&&document.activeElement!==n)n.value=db.predictorName||'';let sc=document.getElementById('predictorScore');if(sc)sc.textContent=Math.min(500,db.predictorPoints||0)+' / 500 очков'}
+function renderDemoMatch(m){let a=teamBy(m.t1),b=teamBy(m.t2);if(!a||!b)return '';let p=(db.predictions||[]).find(x=>x.matchId===m.id),done=m.status==='done';return `<div class="match-result"><b>Тест · ${m.bracket==='upper'?'Верхняя':'Нижняя'} сетка</b><div class="teamsline" style="margin:9px 0"><div class="side"><span class="logo">${logoHTML(a.logo)}</span><b>${esc(a.name)}</b></div><strong class="scoreline">${done?m.s1+' : '+m.s2:'VS'}</strong><div class="side"><b>${esc(b.name)}</b><span class="logo">${logoHTML(b.logo)}</span></div></div>${done?`<small>Победитель: ${esc(teamBy(m.winner)?.name||'—')} · ${p?'Твои очки: '+p.awarded:'Прогноза не было — 0 очков'}</small>`:p?`<small>Твой прогноз: ${esc(teamBy(p.teamId)?.name||'—')} ${p.s1}:${p.s2}. Изменить нельзя.</small>`:`<div class="formgrid"><div class="field"><label>Выбери команду</label><select id="pred-team-${m.id}"><option value="${m.t1}">${esc(a.name)}</option><option value="${m.t2}">${esc(b.name)}</option></select></div><div class="field"><label>Прогноз счёта ${esc(a.name)}</label><input id="pred-s1-${m.id}" type="number" min="0" value="2"></div><div class="field"><label>Прогноз счёта ${esc(b.name)}</label><input id="pred-s2-${m.id}" type="number" min="0" value="1"></div></div><button class="btn primary" style="margin-top:9px" onclick="placePrediction('${m.id}')">Сделать прогноз</button>`}</div>`}
+function savePredictorName(){db.predictorName=document.getElementById('predictorName').value.trim();persist()}
+function placePrediction(id){if(!db.predictorName.trim())return alert('Сначала введи свой никнейм.');let m=db.demoMatches.find(x=>x.id===id);if(!m||m.status==='done')return alert('Этот матч уже завершён.');if(db.predictions.some(p=>p.matchId===id))return alert('Прогноз уже сделан.');let teamId=document.getElementById('pred-team-'+id).value,s1=Math.max(0,+document.getElementById('pred-s1-'+id).value||0),s2=Math.max(0,+document.getElementById('pred-s2-'+id).value||0);if(s1===s2)return alert('Для прогноза укажи счёт с победителем.');db.predictions.push({id:crypto.randomUUID(),matchId:id,playerName:db.predictorName,teamId,s1,s2,awarded:0,scored:false});persist()}
+function generateDemoMatches(){if(db.teams.length<2)return alert('Добавь хотя бы две команды.');let shuffled=[...db.teams].sort(()=>Math.random()-.5),count=Math.min(4,Math.floor(shuffled.length/2));for(let i=0;i<count;i++)db.demoMatches.push({id:crypto.randomUUID(),bracket:i%2===0?'upper':'lower',t1:shuffled[i*2].id,t2:shuffled[i*2+1].id,status:'open'});persist();alert('Тестовые матчи созданы. Сделай прогнозы, затем случайно определи результаты.')}
+function resolveDemoMatches(){let open=db.demoMatches.filter(m=>m.status!=='done');if(!open.length)return alert('Нет открытых тестовых матчей.');open.forEach(m=>{m.s1=Math.floor(Math.random()*4);m.s2=Math.floor(Math.random()*4);if(m.s1===m.s2)m.s1++;m.winner=m.s1>m.s2?m.t1:m.t2;m.status='done';let p=db.predictions.find(x=>x.matchId===m.id);if(p&&!p.scored){let exact=p.s1===m.s1&&p.s2===m.s2,loser=p.teamId!==m.winner,award=exact?50:(loser?15:0),added=Math.min(award,Math.max(0,500-(db.predictorPoints||0)));p.awarded=added;p.scored=true;db.predictorPoints=(db.predictorPoints||0)+added;db.progress=Math.min(500,db.predictorPoints);}});persist();alert('Результаты готовы. Точный счёт +50, выбран проигравший +15, остальные случаи 0. Максимум сезона — 500 очков.')}
+function clearDemoMatches(){if(!confirm('Удалить тестовые матчи и прогнозы?'))return;let ids=new Set(db.demoMatches.map(m=>m.id));db.demoMatches=[];db.predictions=db.predictions.filter(p=>!ids.has(p.matchId));db.predictorPoints=0;db.progress=0;persist()}
+function openTeam(id){let t=teamBy(id);if(!t)return;let rank=sortedTeams().findIndex(x=>x.id===id)+1,ps=sortedPlayers().filter(p=>p.teamId===id);document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById('page-teamdetail').classList.remove('hidden');document.getElementById('teamDetailArea').innerHTML=`<div class="hero"><div class="profile-head"><div class="logo">${logoHTML(t.logo)}</div><div><h2>${esc(t.name)}</h2><p>Место команды в рейтинге: #${rank}</p></div></div></div><div class="stats"><div class="stat">Очки команды<b>${t.points||0}</b></div><div class="stat">Победы<b>${t.wins||0}</b></div><div class="stat">Игроки<b>${ps.length}</b></div></div><div class="section-title">Игроки команды</div><div class="players">${ps.map(p=>`<article class="player-card"><h4>${esc(p.name)}</h4><div class="stats"><div class="stat">Победы<b>${p.wins||0}</b></div><div class="stat">Очки<b>${p.points||0}</b></div></div><div class="muted">Общее место: #${sortedPlayers().findIndex(x=>x.id===p.id)+1}</div></article>`).join('')||'<div class="panel">Игроков в этой команде пока нет.</div>'}</div>`;window.scrollTo(0,0)}
+function renderAdmin(){document.getElementById('adminTeamsList').innerHTML=db.teams.map(t=>`<div class="leader-row"><div class="logo">${logoHTML(t.logo)}</div><div class="teamname">${esc(t.name)}<div class="muted">${t.points} очков · ${t.wins} побед</div></div><button class="btn" onclick="editTeam('${t.id}')">Изменить</button><button class="btn" onclick="deleteTeam('${t.id}')">Удалить</button></div>`).join('')||'<p>Команды ещё не добавлены.</p>';
+document.getElementById('aPlayerTeam').innerHTML=db.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')||'<option value="">Сначала добавь команду</option>';
+updateMatchChoices();
+['lowerTeam1','lowerTeam2'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=db.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')||'<option value="">Сначала добавь команду</option>'});
+document.getElementById('adminLowerMatches').innerHTML=(db.lowerMatches||[]).map((m,i)=>`<div class="leader-row"><div class="teamname">${esc(teamBy(m.t1)?.name||'?')} ${m.s1}:${m.s2} ${esc(teamBy(m.t2)?.name||'?')}<div class="muted">${esc(m.roundName||'Нижняя сетка')} · победитель: ${esc(teamBy(m.winner)?.name||'?')}</div></div><button class="btn" onclick="deleteLowerMatch(${i})">Удалить</button></div>`).join('')||'<p>Матчей нижней сетки пока нет.</p>';
+document.getElementById('adminDemoMatches').innerHTML=(db.demoMatches||[]).map(m=>`<div class="leader-row"><div class="teamname">${m.bracket==='upper'?'Верхняя':'Нижняя'} сетка · ${esc(teamBy(m.t1)?.name||'?')} ${m.status==='done'?m.s1+':'+m.s2:'VS'} ${esc(teamBy(m.t2)?.name||'?')}<div class="muted">${m.status==='done'?'Завершён':'Ожидает результата'} · прогнозов: ${db.predictions.filter(p=>p.matchId===m.id).length}</div></div></div>`).join('')||'<p>Тестовые матчи не созданы.</p>';
+document.getElementById('adminPlayersList').innerHTML=db.players.map(p=>`<div class="leader-row"><div class="teamname">${esc(p.name)}<div class="muted">${esc(teamBy(p.teamId)?.name||'Без команды')} · ${p.wins} побед · ${p.points} очков</div></div><button class="btn" onclick="deletePlayer('${p.id}')">Удалить</button></div>`).join('')||'<p>Игроков ещё нет.</p>';
+document.getElementById('adminMatches').innerHTML=db.matches.map(m=>`<div class="leader-row"><div class="teamname">${esc(teamBy(m.t1)?.name||'?')} ${m.s1}:${m.s2} ${esc(teamBy(m.t2)?.name||'?')}<div class="muted">Раунд ${m.round+1} · победитель: ${esc(teamBy(m.winner)?.name||'не определён')}</div></div></div>`).join('')||'<p>Результатов пока нет.</p>'}
+function renderRewards(){
+ const max=500,progress=Math.min(500,Math.max(0,+db.progress||0));
+ const label=document.getElementById('progressLabel'),bar=document.getElementById('progressBar'),area=document.getElementById('rewardsArea');
+ if(label)label.textContent=progress+' / '+max;
+ if(bar)bar.style.width=Math.min(100,progress/max*100)+'%';
+ if(area)area.innerHTML=[...(db.rewards||[])].sort((a,b)=>a.level-b.level).map(r=>`<div class="reward-card ${progress>=r.level?'reached':''}"><div class="emblem">${esc(r.icon||'⭐')}</div><b>${esc(r.name)}</b><small>${r.level} очков ${progress>=r.level?'· Получено':'· Ещё впереди'}</small>${progress>=r.level&&safeLink(r.url)?`<a class="btn" style="margin-top:9px" href="${esc(safeLink(r.url))}" target="_blank" rel="noopener noreferrer">Забрать награду</a>`:''}</div>`).join('')||'<div class="panel">Награды пока не добавлены.</div>';
+ const admin=document.getElementById('adminRewardsList');
+ if(admin)admin.innerHTML=(db.rewards||[]).map((r,i)=>`<div class="leader-row"><div class="teamname">${esc(r.icon||'⭐')} ${esc(r.name)}<div class="muted">${r.level} очков</div><input id="rewardUrlEdit${i}" type="url" placeholder="Ссылка на награду (https://...)" value="${esc(r.url||'')}" style="width:100%;margin-top:7px"><button class="btn" style="margin-top:6px" onclick="updateRewardUrl(${i})">Сохранить ссылку</button></div><button class="btn" onclick="removeReward(${i})">Удалить</button></div>`).join('')||'<p>Награды ещё не добавлены.</p>';
+ const maxInput=document.getElementById('rewardMax'),progressInput=document.getElementById('rewardProgress');
+ if(maxInput&&document.activeElement!==maxInput)maxInput.value=max;
+ if(progressInput&&document.activeElement!==progressInput)progressInput.value=progress;
+}
+function addReward(){
+ const name=document.getElementById('rewardName').value.trim();
+ if(!name)return alert('Введи название награды.');
+ db.rewards.push({name,level:Math.min(500,Math.max(0,+document.getElementById('rewardLevel').value||0)),icon:document.getElementById('rewardIcon').value.trim()||'⭐',url:safeLink(document.getElementById('rewardUrl').value)});
+ document.getElementById('rewardName').value='';document.getElementById('rewardUrl').value='';
+ persist();
+}
+function updateRewardUrl(i){const input=document.getElementById(`rewardUrlEdit${i}`);const value=input.value.trim();if(value&&!safeLink(value))return alert('Вставь корректную ссылку, начинающуюся с http:// или https://');db.rewards[i].url=safeLink(value);persist()}
+function removeReward(i){if(!confirm('Удалить эту награду?'))return;db.rewards.splice(i,1);persist()}
+function saveRewardProgress(){
+ db.max=500;
+ db.progress=Math.min(500,Math.max(0,+document.getElementById('rewardProgress').value||0));
+ persist();
+}
+function renderAll(){document.getElementById('homeLeaders').innerHTML=sortedTeams().slice(0,5).map((t,i)=>`<div class="leader-row"><b class="ranknum">#${i+1}</b><div class="logo">${logoHTML(t.logo)}</div><div class="teamname">${esc(t.name)}</div><div class="score">${t.points||0}</div></div>`).join('')||'<div class="panel">Пока нет команд. Их добавит администратор.</div>';renderTeams();renderPlayers();renderLeaders();renderBracket();renderPublicMatches();renderRewards();if(adminUnlocked)renderAdmin()}
+function unlockAdmin(){if(document.getElementById('adminPin').value===db.pin){adminUnlocked=true;document.getElementById('adminLock').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdmin()}else document.getElementById('pinError').textContent='Неверный PIN.'}
+function saveTeam(){let name=document.getElementById('aTeamName').value.trim();if(!name)return alert('Введи название команды.');let data={name,logo:document.getElementById('aTeamLogo').value.trim()||'🏆',points:+document.getElementById('aTeamPoints').value||0,wins:+document.getElementById('aTeamWins').value||0};if(editingTeam){Object.assign(teamBy(editingTeam),data)}else{if(db.teams.length>=16)return alert('В турнире максимум 16 команд.');db.teams.push({id:crypto.randomUUID(),...data})}editingTeam=null;clearTeamForm();persist()}
+function editTeam(id){let t=teamBy(id);editingTeam=id;document.getElementById('aTeamName').value=t.name;document.getElementById('aTeamLogo').value=t.logo;document.getElementById('aTeamPoints').value=t.points;document.getElementById('aTeamWins').value=t.wins;document.getElementById('aTeamName').scrollIntoView({behavior:'smooth'})}
+function clearTeamForm(){['aTeamName','aTeamLogo'].forEach(id=>document.getElementById(id).value='');document.getElementById('aTeamPoints').value=0;document.getElementById('aTeamWins').value=0;editingTeam=null}
+function deleteTeam(id){if(!confirm('Удалить команду и игроков этой команды?'))return;db.teams=db.teams.filter(t=>t.id!==id);db.players=db.players.filter(p=>p.teamId!==id);db.matches=db.matches.filter(m=>m.t1!==id&&m.t2!==id);db.lowerMatches=(db.lowerMatches||[]).filter(m=>m.t1!==id&&m.t2!==id);persist()}
+function savePlayer(){let name=document.getElementById('aPlayerName').value.trim(),teamId=document.getElementById('aPlayerTeam').value;if(!name||!teamId)return alert('Введи никнейм и выбери команду.');db.players.push({id:crypto.randomUUID(),name,teamId,wins:+document.getElementById('aPlayerWins').value||0,points:+document.getElementById('aPlayerPoints').value||0});document.getElementById('aPlayerName').value='';persist()}
+function deletePlayer(id){db.players=db.players.filter(p=>p.id!==id);persist()}
+function updateMatchChoices(){
+ let round=+(document.getElementById('matchRound')?.value||0),counts=[8,4,2,1],idx=document.getElementById('matchIndex');
+ if(!idx)return;idx.innerHTML=Array.from({length:counts[round]},(_,i)=>`<option value="${i}">Матч ${i+1}</option>`).join('');
+ let index=+idx.value||0,pair=expectedPair(round,index),done=db.matches.some(m=>m.round===round&&m.index===index);
+ ['matchTeam1','matchTeam2'].forEach((id,n)=>{let sel=document.getElementById(id),t=pair[n];sel.innerHTML=t?`<option value="${t.id}">${esc(t.name)}</option>`:'<option value="">Пока не определена</option>';});
+ let m=db.matches.find(x=>x.round===round&&x.index===index);if(m){document.getElementById('matchScore1').value=m.s1;document.getElementById('matchScore2').value=m.s2;}
+}
+function saveMatch(){
+ let round=+document.getElementById('matchRound').value,index=+document.getElementById('matchIndex').value;
+ let pair=expectedPair(round,index),t1=pair[0]?.id,t2=pair[1]?.id,s1=+document.getElementById('matchScore1').value,s2=+document.getElementById('matchScore2').value;
+ if(!t1||!t2)return alert('Сначала заполни предыдущий раунд или добавь 16 команд.');
+ if(db.matches.some(m=>m.round===round&&m.index===index))return alert('Результат этого матча уже сохранён. Сбрось сетку, чтобы изменить результаты.');
+ if(s1===s2)return alert('Ничья не подходит: введи счёт с победителем.');
+ let winner=s1>s2?t1:t2;
+ db.matches.push({id:crypto.randomUUID(),round,index,t1,t2,s1,s2,winner});
+ let team=teamBy(winner);team.wins=(team.wins||0)+1;
+ persist();updateMatchChoices();
+}
+function saveLowerMatch(){let t1=document.getElementById('lowerTeam1').value,t2=document.getElementById('lowerTeam2').value,s1=+document.getElementById('lowerScore1').value,s2=+document.getElementById('lowerScore2').value,roundName=document.getElementById('lowerRoundName').value.trim()||'Нижняя сетка';if(!t1||!t2||t1===t2)return alert('Выбери две разные команды.');if(s1===s2)return alert('Нужен счёт с победителем.');let winner=s1>s2?t1:t2;db.lowerMatches.push({id:crypto.randomUUID(),t1,t2,s1,s2,winner,roundName});let team=teamBy(winner);if(team)team.wins=(team.wins||0)+1;persist();document.getElementById('lowerRoundName').value='';document.getElementById('lowerScore1').value=0;document.getElementById('lowerScore2').value=0}
+function deleteLowerMatch(i){if(!confirm('Удалить этот матч нижней сетки?'))return;db.lowerMatches.splice(i,1);persist()}
+function resetBracket(){if(!confirm('Удалить все результаты сетки?'))return;db.matches=[];db.lowerMatches=[];persist()}
+function changePin(){let p=document.getElementById('newPin').value.trim();if(p.length<4)return alert('PIN должен быть не короче 4 символов.');db.pin=p;document.getElementById('newPin').value='';persist();alert('Демо-PIN изменён.')}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bstc-data.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.teams)||!Array.isArray(x.players)||!Array.isArray(x.matches))throw 0;if(!Array.isArray(x.lowerMatches))x.lowerMatches=[];db=x;persist();alert('Данные импортированы.')}catch(err){alert('Не удалось прочитать файл данных.')}};r.readAsText(f)}
+function resetAll(){if(!confirm('Сбросить все команды, игроков и результаты?'))return;db=seed();adminUnlocked=false;document.getElementById('adminLock').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden');persist()}
+renderAll();
+</script>
+</body></html>
