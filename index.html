@@ -379,10 +379,15 @@ function savePlayer(){let name=document.getElementById('aPlayerName').value.trim
 function deletePlayer(id){db.players=db.players.filter(p=>p.id!==id);persist()}
 function updateMatchChoices(){
  let round=+(document.getElementById('matchRound')?.value||0),counts=[8,4,2,1],idx=document.getElementById('matchIndex');
- if(!idx)return;idx.innerHTML=Array.from({length:counts[round]},(_,i)=>`<option value="${i}">Матч ${i+1}</option>`).join('');
- let index=+idx.value||0,pair=expectedPair(round,index),done=db.matches.some(m=>m.round===round&&m.index===index);
+ if(!idx)return;
+ const previousIndex=idx.value;
+ idx.innerHTML=Array.from({length:counts[round]},(_,i)=>`<option value="${i}">Матч ${i+1}</option>`).join('');
+ if(previousIndex!==''&&+previousIndex<counts[round])idx.value=previousIndex;
+ let index=+idx.value||0,pair=expectedPair(round,index);
  ['matchTeam1','matchTeam2'].forEach((id,n)=>{let sel=document.getElementById(id),t=pair[n];sel.innerHTML=t?`<option value="${t.id}">${esc(t.name)}</option>`:'<option value="">Пока не определена</option>';});
- let m=db.matches.find(x=>x.round===round&&x.index===index);if(m){document.getElementById('matchScore1').value=m.s1;document.getElementById('matchScore2').value=m.s2;}
+ let m=db.matches.find(x=>x.round===round&&x.index===index);
+ document.getElementById('matchScore1').value=m?m.s1:0;
+ document.getElementById('matchScore2').value=m?m.s2:0;
 }
 function saveMatch(){
  let round=+document.getElementById('matchRound').value,index=+document.getElementById('matchIndex').value;
