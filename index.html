@@ -125,7 +125,7 @@ footer{color:#c7d4e4;text-align:center;font-size:12px;padding:25px 10px}
   </div>
   <div id="resultsAdmin" class="adminTab panel hidden">
    <h3>Результаты матчей</h3><p class="muted">Выбери две команды и введи счёт. Победитель автоматически попадёт в следующий раунд сетки.</p>
-   <div class="formgrid"><div class="field"><label>Раунд</label><select id="matchRound" onchange="updateMatchChoices()"><option value="0">1/8 финала</option><option value="1">1/4 финала</option><option value="2">Полуфинал</option><option value="3">Финал</option></select></div><div class="field"><label>Номер матча</label><select id="matchIndex" onchange="updateMatchChoices()"></select></div><div class="field"><label>Команда 1</label><select id="matchTeam1"></select></div><div class="field"><label>Счёт 1</label><input id="matchScore1" type="number" min="0" value="0"></div><div class="field"><label>Команда 2</label><select id="matchTeam2"></select></div><div class="field"><label>Счёт 2</label><input id="matchScore2" type="number" min="0" value="0"></div></div>
+   <div class="formgrid"><div class="field"><label>Раунд</label><select id="matchRound" onchange="changeMatchRound()"><option value="0">1/8 финала</option><option value="1">1/4 финала</option><option value="2">Полуфинал</option><option value="3">Финал</option></select></div><div class="field"><label>Номер матча</label><select id="matchIndex" onchange="updateMatchChoices()"></select></div><div class="field"><label>Команда 1</label><select id="matchTeam1"></select></div><div class="field"><label>Счёт 1</label><input id="matchScore1" type="number" min="0" value="0"></div><div class="field"><label>Команда 2</label><select id="matchTeam2"></select></div><div class="field"><label>Счёт 2</label><input id="matchScore2" type="number" min="0" value="0"></div></div>
    <div class="toolbar"><button class="btn primary" onclick="saveMatch()">Сохранить результат</button><button class="btn" onclick="resetBracket()">Сбросить сетку</button></div><div id="adminMatches" class="table-list"></div>
    <hr><h3>Добавить матч нижней сетки</h3><p class="muted">Эти результаты отдельно отображаются на странице «Матчи» и не меняют продвижение команд в основной сетке.</p>
    <div class="formgrid"><div class="field"><label>Раунд / этап</label><input id="lowerRoundName" placeholder="Например, Round 2"></div><div class="field"><label>Команда 1</label><select id="lowerTeam1"></select></div><div class="field"><label>Счёт 1</label><input id="lowerScore1" type="number" min="0" value="0"></div><div class="field"><label>Команда 2</label><select id="lowerTeam2"></select></div><div class="field"><label>Счёт 2</label><input id="lowerScore2" type="number" min="0" value="0"></div></div>
@@ -377,15 +377,18 @@ function saveBracketTeams(){
 }
 function savePlayer(){let name=document.getElementById('aPlayerName').value.trim(),teamId=document.getElementById('aPlayerTeam').value;if(!name||!teamId)return alert('Введи никнейм и выбери команду.');db.players.push({id:crypto.randomUUID(),name,teamId,wins:+document.getElementById('aPlayerWins').value||0,points:+document.getElementById('aPlayerPoints').value||0});document.getElementById('aPlayerName').value='';persist()}
 function deletePlayer(id){db.players=db.players.filter(p=>p.id!==id);persist()}
-function updateMatchChoices(){
- let round=+(document.getElementById('matchRound')?.value||0),counts=[8,4,2,1],idx=document.getElementById('matchIndex');
+function populateMatchIndexes(){
+ const round=+(document.getElementById('matchRound')?.value||0),counts=[8,4,2,1],idx=document.getElementById('matchIndex');
  if(!idx)return;
- const previousIndex=idx.value;
  idx.innerHTML=Array.from({length:counts[round]},(_,i)=>`<option value="${i}">Матч ${i+1}</option>`).join('');
- if(previousIndex!==''&&+previousIndex<counts[round])idx.value=previousIndex;
- let index=+idx.value||0,pair=expectedPair(round,index);
+}
+function changeMatchRound(){populateMatchIndexes();updateMatchChoices()}
+function updateMatchChoices(){
+ const round=+(document.getElementById('matchRound')?.value||0),idx=document.getElementById('matchIndex');
+ if(!idx)return;
+ const index=Number(idx.value)||0,pair=expectedPair(round,index);
  ['matchTeam1','matchTeam2'].forEach((id,n)=>{let sel=document.getElementById(id),t=pair[n];sel.innerHTML=t?`<option value="${t.id}">${esc(t.name)}</option>`:'<option value="">Пока не определена</option>';});
- let m=db.matches.find(x=>x.round===round&&x.index===index);
+ const m=db.matches.find(x=>x.round===round&&x.index===index);
  document.getElementById('matchScore1').value=m?m.s1:0;
  document.getElementById('matchScore2').value=m?m.s2:0;
 }
