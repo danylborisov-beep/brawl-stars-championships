@@ -186,6 +186,19 @@ function load(){
     saved=legacy;
     localStorage.setItem(STORE,JSON.stringify(saved));
   }
+  const published=seed();
+  const savedTeamCount=Array.isArray(saved?.teams)?saved.teams.length:0;
+  const publishedTeamCount=Array.isArray(published.teams)?published.teams.length:0;
+  if(publishedTeamCount>savedTeamCount){
+    const previous=saved;
+    saved=published;
+    if(previous){
+      if(Array.isArray(previous.predictions))saved.predictions=previous.predictions;
+      if(previous.predictorName)saved.predictorName=previous.predictorName;
+      if((+previous.predictorPoints||0)>(+saved.predictorPoints||0))saved.predictorPoints=previous.predictorPoints;
+    }
+    localStorage.setItem(STORE,JSON.stringify(saved));
+  }
   if(saved){
    if(!Array.isArray(saved.lowerMatches))saved.lowerMatches=[];
    if(!Array.isArray(saved.demoMatches))saved.demoMatches=[];
@@ -193,7 +206,7 @@ function load(){
    (saved.teams||[]).forEach(t=>{if(typeof t.championships!=='number')t.championships=0});
    return saved;
   }
-  return seed();
+  return published;
  }catch(e){return seed()}
 }
 function persist(){localStorage.setItem(STORE,JSON.stringify(db));renderAll()}
