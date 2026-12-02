@@ -187,17 +187,30 @@ function load(){
     localStorage.setItem(STORE,JSON.stringify(saved));
   }
   const published=seed();
-  const savedTeamCount=Array.isArray(saved?.teams)?saved.teams.length:0;
-  const publishedTeamCount=Array.isArray(published.teams)?published.teams.length:0;
-  if(publishedTeamCount>savedTeamCount){
-    const previous=saved;
+  if(!saved){
     saved=published;
-    if(previous){
-      if(Array.isArray(previous.predictions))saved.predictions=previous.predictions;
-      if(previous.predictorName)saved.predictorName=previous.predictorName;
-      if((+previous.predictorPoints||0)>(+saved.predictorPoints||0))saved.predictorPoints=previous.predictorPoints;
-    }
     localStorage.setItem(STORE,JSON.stringify(saved));
+  } else {
+    // Обновляем публичные логотипы и добавляем новые команды,
+    // сохраняя локальные очки, результаты, прогнозы и остальные данные.
+    const localTeams=Array.isArray(saved.teams)?saved.teams:[];
+    const used=new Set();
+    const mergedTeams=(Array.isArray(published.teams)?published.teams:[]).map(pt=>{
+      const byId=localTeams.findIndex((lt,i)=>!used.has(i)&&lt.id&&pt.id&&lt.id===pt.id);
+      const byName=localTeams.findIndex((lt,i)=>!used.has(i)&&String(lt.name||'').trim().toLowerCase()===String(pt.name||'').trim().toLowerCase());
+      const matchIndex=byId>=0?byId:byName;
+      if(matchIndex<0)return pt;
+      used.add(matchIndex);
+      const local=localTeams[matchIndex];
+      return {...pt,...local,logo:pt.logo||local.logo};
+    });
+    localTeams.forEach((team,i)=>{if(!used.has(i))mergedTeams.push(team)});
+    const before=JSON.stringify(saved.teams||[]);
+    const after=JSON.stringify(mergedTeams);
+    if(before!==after){
+      saved.teams=mergedTeams;
+      localStorage.setItem(STORE,JSON.stringify(saved));
+    }
   }
   if(saved){
    if(!Array.isArray(saved.lowerMatches))saved.lowerMatches=[];
