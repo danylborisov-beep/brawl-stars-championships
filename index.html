@@ -324,6 +324,7 @@ function openTeam(id){let t=teamBy(id);if(!t)return;let rank=sortedTeams().findI
 function renderAdmin(){document.getElementById('adminTeamsList').innerHTML=db.teams.map(t=>`<div class="leader-row"><div class="logo">${logoHTML(t.logo)}</div><div class="teamname">${esc(t.name)}<div class="muted">${t.points} очков · ${t.championships||0} чемпионатов</div></div><button class="btn" onclick="editTeam('${t.id}')">Изменить</button><button class="btn" onclick="deleteTeam('${t.id}')">Удалить</button></div>`).join('')||'<p>Команды ещё не добавлены.</p>';
 document.getElementById('aPlayerTeam').innerHTML=db.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')||'<option value="">Сначала добавь команду</option>';
  renderBracketTeamSelectors();
+populateMatchIndexes();
 updateMatchChoices();
 ['lowerTeam1','lowerTeam2'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=db.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')||'<option value="">Сначала добавь команду</option>'});
 document.getElementById('adminLowerMatches').innerHTML=(db.lowerMatches||[]).map((m,i)=>`<div class="leader-row"><div class="teamname">${esc(teamBy(m.t1)?.name||'?')} ${m.s1}:${m.s2} ${esc(teamBy(m.t2)?.name||'?')}<div class="muted">${esc(m.roundName||'Нижняя сетка')} · победитель: ${esc(teamBy(m.winner)?.name||'?')}</div></div><button class="btn" onclick="deleteLowerMatch(${i})">Удалить</button></div>`).join('')||'<p>Матчей нижней сетки пока нет.</p>';
