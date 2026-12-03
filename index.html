@@ -255,7 +255,7 @@ function renderTeams(){let q=(document.getElementById('teamSearch')?.value||'').
 function renderPlayers(){let q=(document.getElementById('playerSearch')?.value||'').toLowerCase();let arr=sortedPlayers().filter(p=>p.name.toLowerCase().includes(q)||(teamBy(p.teamId)?.name||'').toLowerCase().includes(q));document.getElementById('playersArea').innerHTML=arr.map(p=>{let rank=sortedPlayers().findIndex(x=>x.id===p.id)+1,t=teamBy(p.teamId);return `<article class="player-card"><div class="muted">Место в рейтинге: #${rank}</div><h4>${esc(p.name)}</h4><div class="muted">Команда: ${t?esc(t.name):'Не назначена'}</div><div class="stats"><div class="stat">Победы<b>${p.wins||0}</b></div><div class="stat">Очки<b>${p.points||0}</b></div></div>${rewardLinksForPoints(p.points)}</article>`}).join('')||'<div class="panel">Игроки пока не добавлены.</div>'}
 function renderLeaders(){document.getElementById('leadersArea').innerHTML=leaderRows();document.getElementById('playerLeaders').innerHTML=sortedPlayers().map((p,i)=>`<div class="leader-row"><b class="ranknum">#${i+1}</b><div class="teamname">${esc(p.name)}<div class="muted">${esc(teamBy(p.teamId)?.name||'Без команды')} · ${p.wins||0} побед</div></div><div class="score">${p.points||0} очк.</div></div>`).join('')||'<div class="panel">Игроков пока нет.</div>'}
 function expectedPair(round,index){
- if(round===0){if(db.bracketSetupComplete!==true)return [null,null];const ids=Array.isArray(db.bracketTeams)?db.bracketTeams:[];return [teamBy(ids[index*2]),teamBy(ids[index*2+1])];}
+ if(round===0){const ids=Array.isArray(db.bracketTeams)?db.bracketTeams:[];return [teamBy(ids[index*2]),teamBy(ids[index*2+1])];}
  const left=db.matches.find(m=>m.round===round-1&&m.index===index*2);
  const right=db.matches.find(m=>m.round===round-1&&m.index===index*2+1);
  return [left?.winner?teamBy(left.winner):null,right?.winner?teamBy(right.winner):null];
@@ -367,14 +367,15 @@ function deleteTeam(id){if(!confirm('Удалить команду и игрок
 function renderBracketTeamSelectors(){
  const area=document.getElementById('bracketTeamSelectors');if(!area)return;
  const selected=Array.isArray(db.bracketTeams)?db.bracketTeams:[];
- area.innerHTML=Array.from({length:16},(_,i)=>{const value=selected[i]||'';const match=Math.floor(i/2)+1,side=i%2+1;return `<div class="field"><label>Матч ${match} — команда ${side}</label><select id="bracketTeamSlot${i}"><option value="">— Выбери команду —</option>${db.teams.map(t=>`<option value="${t.id}" ${t.id===value?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>`;}).join('');
+ area.innerHTML=Array.from({length:16},(_,i)=>{const value=selected[i]||'';const match=Math.floor(i/2)+1,side=i%2+1;return `<div class="field"><label>Матч ${match} — команда ${side}</label><select id="bracketTeamSlot${i}"><option value="">Пока не указано</option>${db.teams.map(t=>`<option value="${t.id}" ${t.id===value?'selected':''}>${esc(t.name)}</option>`).join('')}</select><button type="button" class="btn" style="margin-top:6px;padding:7px 10px" onclick="setBracketSlotUnset(${i})">Пока не указано</button></div>`;}).join('');
 }
+function setBracketSlotUnset(index){const el=document.getElementById('bracketTeamSlot'+index);if(el)el.value=''}
 function saveBracketTeams(){
  const ids=Array.from({length:16},(_,i)=>document.getElementById('bracketTeamSlot'+i)?.value||'');
- if(ids.some(id=>!id))return alert('Выбери команду для каждого из 16 мест.');
- if(new Set(ids).size!==16)return alert('Одна команда не может занимать два места в сетке.');
+ const filled=ids.filter(Boolean);
+ if(new Set(filled).size!==filled.length)return alert('Одна команда не может занимать два места в сетке.');
  if(db.matches.length&&!confirm('В сетке уже есть результаты. Если сменить участников, старые результаты могут относиться к другим командам. Продолжить?'))return;
- db.bracketTeams=ids;db.bracketSetupComplete=true;persist();alert('Пары всех 8 матчей 1/8 финала сохранены. Теперь игроки могут делать прогнозы.');
+ db.bracketTeams=ids;db.bracketSetupComplete=ids.every(Boolean);persist();alert('Выбор сохранён. Пустые места будут показаны как «Пока не указано». Прогнозы доступны только для матчей, где выбраны обе команды.');
 }
 function savePlayer(){let name=document.getElementById('aPlayerName').value.trim(),teamId=document.getElementById('aPlayerTeam').value;if(!name||!teamId)return alert('Введи никнейм и выбери команду.');db.players.push({id:crypto.randomUUID(),name,teamId,wins:+document.getElementById('aPlayerWins').value||0,points:+document.getElementById('aPlayerPoints').value||0});document.getElementById('aPlayerName').value='';persist()}
 function deletePlayer(id){db.players=db.players.filter(p=>p.id!==id);persist()}
